@@ -13,6 +13,10 @@ import CustomPullRefreshHeader from './src/components/CustomPullRefreshHeader';
 
 enableFreeze();
 
+LogBox.ignoreLogs([
+  'Support for defaultProps will be removed',
+]);
+
 PullToRefresh.setDefaultHeader(CustomPullRefreshHeader);
 
 /** 如果你不想要让App的字体跟随系统字体，就需要下面这段代码 */

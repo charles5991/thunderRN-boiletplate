@@ -21,7 +21,7 @@ export function Settings() {
     navigation.navigate('ImageCrop', { file, callback: changeAvatar });
   };
 
-  const { launchLibrary, launchCamera, visible, onClose, onShow } = useImagePicker({ onFinish: handleFinish });
+  const { launchLibrary, launchCamera } = useImagePicker({ onFinish: handleFinish });
 
   const handleLogout = () => {
     Modal.confirm({
@@ -52,7 +52,14 @@ export function Settings() {
                   url={userInfo.profilePicture}
                 />
               ),
-              onPress: onShow,
+              onPress() {
+                ActionSheet.show({
+                  items: [
+                    { text: '打开相册', onPress: launchLibrary },
+                    { text: '打开摄像头', onPress: launchCamera },
+                  ],
+                });
+              },
             },
             {
               title: '修改昵称',
@@ -81,15 +88,6 @@ export function Settings() {
           ]}
         />
       </WingBlank>
-      {/* 打开相册或者打开相机 */}
-      <ActionSheet
-        items={[
-          { text: '打开相册', onPress: launchLibrary },
-          { text: '打开摄像头', onPress: launchCamera },
-        ]}
-        onCancel={onClose}
-        visible={visible}
-      />
     </Container>
   );
 }
